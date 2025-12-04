@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
+  <title>Espace personnelle</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body{
+      font-family: "Tahoma", "Arial", sans-serif;
+      background:#221301 ;
+      color: bisque;
+      padding: 24px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .two-cards {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      justify-content: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      flex-wrap: wrap; 
+    }
+    .card {
+      position: relative;
+      flex: 1 1 440px; 
+      min-width: 320px;
+      height: 220px;
+      border-radius: 4px;
+      overflow: visible;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Variantes de couleur */
+    .card.left { background: #ecd2ad; } /* gris-bleu */
+    .card.right { background: #e8e3db; } /* orange */
+
+    /* Cercle contenant l'image */
+    .circle {
+      position: absolute;
+      top: 38px; /* position verticale pour ressembler à l'exemple */
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: #fff; /* anneau blanc derrière l'image */
+      padding: 6px; /* espace entre l'image et l'anneau */
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(-30%); /* faire dépasser le cercle */
+      z-index: 2;
+      border: 4px solid rgba(255,255,255,0.95); /* anneau plus prononcé */
+    }
+
+    /* L'image ronde elle-même */
+    .circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    /* Espace pour la légende sous les cartes */
+    .captions {
+      display: flex;
+      gap: 18px;
+      max-width: 1100px;
+      margin: 12px auto 0;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .caption {
+      flex: 1 1 440px;
+      min-width: 320px;
+      background: #fff;
+      padding: 14px 18px;
+      text-align: center;
+      border-radius: 4px;
+      box-shadow: none;
+      font-size: 18px;
+      color: #222;
+      line-height: 1.4;
+    }
+
+    /* Exemple : texte en arabe stylisé */
+    .caption .small {
+      display:block;
+      margin-top:8px;
+      font-size:14px;
+      color:#666;
+    }
+
+    /* Responsive : sur écrans petits on empile verticalement et réduit le cercle */
+    @media (max-width: 760px) {
+      .card { height: 180px; }
+      .circle { width: 140px; height: 140px; top: 28px; transform: translateY(-25%); }
+      .caption { font-size: 16px; padding: 12px; }
+    }
+    H2{
+        margin-top: 100px;
+        word-spacing: 10px;
+        text-align: center;
+
+    }
+    .container{
+    position: absolute;
+    bottom: 0%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.icons{
+    display: inline-block;
+    width: 90px;
+    margin: 0 5px;
+    cursor: pointer;
+}
+.icons i{
+    font-size: 40px;
+    display: block;
+    text-align:center
+}
+.icons span{
+    display: block;
+    width: 90px;
+    text-align: center;
+    padding: 9px 0;
+    border-radius: 3px;
+    position: absolute;
+    top: -45px;
+    font-size: 15px;
+    opacity: 0;
+    transition: .3s opacity ease-in;
+}
+.icons span::before{
+    content:"";
+    position: absolute;
+    height: 13px;
+    width: 13px;
+    bottom: 30px;
+    left: 50%;
+    z-index: -1;
+    transform: translateX(-50%)rotate(45deg);
+}
+.icons span.fb, .icons span.fb::before{
+    background: #4267b2;
+
+}
+.icons span.insta, .icons span.insta::before{
+    background: #d72888;
+}
+.icons span.what, .icons span.what::before{
+    background: #59d745;
+}
+i.fa-facebook-square{color:#4267b2}
+i.fa-instagram{color:#d72888}
+i.fa-whatsapp{color:#59d745}
+
+.icons:hover > span{
+    opacity: 1;
+}
+ @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .quote-text {
+                font-size: 1.1rem;
+            }
+        }
+  </style>
+</head>
+<body>
+
+  <div class="two-cards">
+    <div class="card left">
+      <div class="circle">
+        <img src="https://i.pinimg.com/736x/65/fb/e1/65fbe1c0b2dccfba31e448aea40e3b43.jpg" alt="image gauche">
+      </div>
+    </div>
+
+    <div class="card right">
+      <div class="circle">
+        <img src="https://i.pinimg.com/736x/97/f6/67/97f66752f30be411e48746c3bed73954.jpg" alt="image droite">
+      </div>
+    </div>
+  </div>
+
+  <div class="captions">
+    <div class="caption">
+      Private space for loyal customers
+      <span class="small">
+        <a href="formulair.html"><input type="submit"></a>
+      </span>
+    </div>
+
+    <div class="caption">
+    Welcome to our website
+      <span class="small">
+        <a href="Welcom.html"><input type="submit"></a>
+      </span>
+    </div>
+  </div>
+  <h2>FAHS BOOKS</h2>
+</body>
+</html>
